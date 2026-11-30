@@ -44,3 +44,10 @@ node_modules/
 
 # Leeway helper build output
 helper/dist/
+
+# Maintainer working notes and promotion tooling. They stay on the maintainer's
+# machine and are not published (they were in the repository until 2026-12-01).
+/CLAUDE.md
+/docs/ROADMAP.md
+/docs/tracking-links.md
+/scripts/make_link.py
