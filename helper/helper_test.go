@@ -174,6 +174,33 @@ func TestOversizedMessageRefused(t *testing.T) {
 	}
 }
 
+// The development key's ID stays out of the defaults: its public key is in the
+// repository's history, so any unpacked extension can take that ID. It is
+// allowed only when someone passes it with --extension-id.
+func TestDefaultExtensionIDsLeaveOutTheDevelopmentKey(t *testing.T) {
+	for _, id := range defaultExtensionIDs {
+		if id == developmentKeyID {
+			t.Fatalf("defaultExtensionIDs allows the development key %s", id)
+		}
+	}
+	m := manifestFor(`C:\x\leeway-helper.exe`, defaultExtensionIDs)
+	for _, origin := range m.AllowedOrigins {
+		if origin == "chrome-extension://"+developmentKeyID+"/" {
+			t.Fatalf("a default install allows %s", origin)
+		}
+	}
+	with := manifestFor(`C:\x\leeway-helper.exe`, append(append([]string{}, defaultExtensionIDs...), developmentKeyID))
+	found := false
+	for _, origin := range with.AllowedOrigins {
+		if origin == "chrome-extension://"+developmentKeyID+"/" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatal("--extension-id with the development key is not written to allowed_origins")
+	}
+}
+
 // Both stores' builds must be allowed by default: the same extension gets a
 // different ID in the Chrome Web Store and in Microsoft Edge Add-ons.
 func TestDefaultExtensionIDsCoverBothStores(t *testing.T) {
