@@ -32,17 +32,23 @@ const (
 // (-ldflags "-X main.version=0.6.3"); a build from source says "dev".
 var version = "dev"
 
-// Extensions allowed to talk to the helper: the two store builds and the
-// unpacked development build that carries the old manifest "key". An unpacked
-// copy without the key has a path-based ID; pass it with --extension-id.
-// The two stores give the same extension different IDs, so both are listed
-// (Edge native-messaging docs say to allow both when an extension ships to
-// both stores).
+// Extensions allowed to talk to the helper: the two store builds, and nothing
+// else. The two stores give the same extension different IDs, so both are
+// listed (Edge native-messaging docs say to allow both when an extension ships
+// to both stores).
+//
+// An unpacked copy is passed with --extension-id: its path-based ID, or
+// developmentKeyID when it carries the old manifest "key". That ID is not
+// allowed by default because the key's public half is in this repository's
+// history, so anyone can load an unpacked extension that gets the same ID.
 var defaultExtensionIDs = []string{
 	"dlifmhanolkjflblnofiifgkffhkpgga", // Chrome Web Store
 	"pacheepliaabphbgpabfdlkdpipceado", // Microsoft Edge Add-ons
-	"nnknbbnoekgbalackpaekkemnjibicia", // development key
 }
+
+// The ID of an unpacked build that carries the old manifest "key". Named so
+// that the tests can keep it out of defaultExtensionIDs.
+const developmentKeyID = "nnknbbnoekgbalackpaekkemnjibicia"
 
 type request struct {
 	Type      string          `json:"type"`
