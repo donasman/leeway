@@ -121,3 +121,5 @@ npm install          # once — test tooling only (jsdom)
 npm test             # extension tests: parsers, snapshot, view, background, popup, ChatGPT parser, locales
 node --check extension/background.js
 ```
+
+Comments in the code cite sections of `CLAUDE.md` (for example `CLAUDE.md §4`). That file is the maintainer's working notes and is not part of the repository.
